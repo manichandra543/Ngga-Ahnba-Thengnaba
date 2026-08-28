@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Lembi ❤️ - Our Digital Love Story</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@600&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==================== RESET & BASE STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg-dark: #0a050f;
+            --bg-accent: #150921;
+            --primary-pink: #ff2a7a;
+            --soft-pink: #ff75a0;
+            --deep-rose: #d62828;
+            --accent-purple: #8a2be2;
+            --gold: #f39c12;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.12);
+            --glass-glow: rgba(255, 42, 122, 0.15);
+            --text-light: #f8f9fa;
+            --text-muted: #d0c8d8;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --font-title: 'Cinzel', serif;
+            --font-handwriting: 'Caveat', cursive;
+            --font-script: 'Alex Brush', cursive;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            line-height: 1.7;
+            position: relative;
+        }
+
+        /* Ambient Glows */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20%;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(255, 42, 122, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -20%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.12) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Floating Particles Container */
+        #particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 117, 160, 0.35);
+            animation: floatUp 12s linear infinite;
+            font-size: 14px;
+            filter: drop-shadow(0 0 6px rgba(255, 42, 122, 0.5));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ==================== TYPOGRAPHY & BUTTONS ==================== */
+        h1, h2, h3 {
+            font-family: var(--font-title);
+            letter-spacing: 1px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 20px rgba(255, 42, 122, 0.3);
+            position: relative;
+            display: inline-block;
+        }
+
+        .title-wrapper {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            position: relative;
+        }
+
+        .title-subtitle {
+            font-family: var(--font-serif);
+            color: var(--soft-pink);
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 117, 160, 0.4);
+            box-shadow: 0 12px 40px 0 rgba(255, 42, 122, 0.25);
+        }
+
+        /* Romantic Gradient Button */
+        .btn-romantic {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+            color: white;
+            padding: 16px 36px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(255, 42, 122, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+        }
+
+        .btn-romantic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .btn-romantic:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 0 35px rgba(255, 42, 122, 0.7);
+        }
+
+        .btn-romantic:hover::before {
+            left: 100%;
+        }
+
+        .btn-romantic:active {
+            transform: translateY(1px);
+        }
+
+        /* Reveal Animation on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Container Limit */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            background: radial-gradient(circle at center, rgba(30, 10, 45, 0.8) 0%, var(--bg-dark) 100%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-family: var(--font-serif);
+            font-weight: 700;
+            background: linear-gradient(45deg, #fff, var(--soft-pink), #ff2a7a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(255, 42, 122, 0.3));
+            animation: pulseGlow 3s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { filter: drop-shadow(0 0 15px rgba(255, 42, 122, 0.3)); }
+            100% { filter: drop-shadow(0 0 30px rgba(255, 117, 160, 0.7)); }
+        }
+
+        .hero-subtitle-1 {
+            font-size: 1.35rem;
+            color: #f1e6f5;
+            font-family: var(--font-serif);
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .hero-poem {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            line-height: 1.9;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px 30px;
+            border-radius: 15px;
+            border-left: 3px solid var(--primary-pink);
+            border-right: 3px solid var(--accent-purple);
+            backdrop-filter: blur(5px);
+        }
+
+        .hero-date-badge {
+            display: inline-block;
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            color: var(--soft-pink);
+            padding: 10px 30px;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(255, 117, 160, 0.5);
+        }
+
+        /* ==================== GALLERY SECTION ==================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .photo-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .photo-wrapper {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            position: relative;
+            background: #110518;
+        }
+
+        .photo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .photo-card:hover .photo-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .photo-card-caption {
+            padding: 20px;
+            text-align: center;
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: #fff;
+            background: rgba(15, 6, 25, 0.85);
+            border-top: 1px solid var(--glass-border);
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-overlay-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 42, 122, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+            pointer-events: none;
+            box-shadow: 0 0 20px rgba(255, 42, 122, 0.8);
+        }
+
+        .photo-card:hover .photo-overlay-icon {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ==================== LIGHTBOX ==================== */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 2, 10, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        .lightbox-img-container {
+            max-height: 75vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255, 42, 122, 0.3);
+            border: 1px solid var(--glass-border);
+        }
+
+        .lightbox-img-container img {
+            max-width: 100%;
+            max-height: 75vh;
+            object-fit: contain;
+        }
+
+        .lightbox-caption {
+            margin-top: 18px;
+            color: var(--soft-pink);
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            text-align: center;
+        }
+
+        .lightbox-btn {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            z-index: 1001;
+        }
+
+        .lightbox-btn:hover {
+            background: var(--primary-pink);
+            box-shadow: 0 0 15px var(--primary-pink);
+            transform: scale(1.1);
+        }
+
+        .lightbox-close { top: 25px; right: 25px; }
+        .lightbox-prev { left: 30px; top: 50%; transform: translateY(-50%); }
+        .lightbox-next { right: 30px; top: 50%; transform: translateY(-50%); }
+
+        /* ==================== MUSIC SECTION ==================== */
+        .music-card-container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vinyl-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .vinyl-disc {
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, #222 18%, #111 18%, #111 28%, #333 28%, #111 40%, #222 40%, #111 60%, #000 60%);
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(0,0,0,0.8), 0 0 15px rgba(255, 42, 122, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: spinVinyl 10s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-disc.playing {
+            animation-play-state: running;
+        }
+
+        @keyframes spinVinyl {
+            100% { transform: rotate(360deg); }
+        }
+
+        .vinyl-center {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+            border-radius: 50%;
+            border: 4px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .music-waves {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+            height: 30px;
+            margin-bottom: 25px;
+        }
+
+        .wave-bar {
+            width: 4px;
+            height: 8px;
+            background: var(--soft-pink);
+            border-radius: 2px;
+            transition: height 0.2s ease;
+        }
+
+        .playing .wave-bar {
+            animation: waveAnim 1.2s ease-in-out infinite alternate;
+        }
+
+        .playing .wave-bar:nth-child(1) { animation-delay: 0.1s; }
+        .playing .wave-bar:nth-child(2) { animation-delay: 0.3s; }
+        .playing .wave-bar:nth-child(3) { animation-delay: 0.5s; }
+        .playing .wave-bar:nth-child(4) { animation-delay: 0.2s; }
+        .playing .wave-bar:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes waveAnim {
+            0% { height: 6px; }
+            100% { height: 28px; background: var(--primary-pink); }
+        }
+
+        /* ==================== TIMELINE SECTION ==================== */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 3px;
+            background: linear-gradient(to bottom, transparent, var(--primary-pink), var(--accent-purple), transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 50%;
+            padding: 0 30px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            box-shadow: 0 0 15px var(--primary-pink);
+            z-index: 2;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot { right: -10px; }
+        .timeline-item:nth-child(even) .timeline-dot { left: -10px; }
+
+        .timeline-content {
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            color: var(--soft-pink);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-title {
+            justify-content: flex-end;
+        }
+
+        .timeline-text {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+
+        /* Highlight 12 August */
+        .timeline-item.highlight .timeline-content {
+            background: linear-gradient(135deg, rgba(255, 42, 122, 0.15), rgba(138, 43, 226, 0.25));
+            border: 2px solid var(--primary-pink);
+            box-shadow: 0 0 30px rgba(255, 42, 122, 0.3);
+        }
+
+        .timeline-item.highlight .timeline-dot {
+            width: 26px;
+            height: 26px;
+            background: var(--gold);
+            box-shadow: 0 0 20px var(--gold);
+        }
+
+        .timeline-item.highlight:nth-child(odd) .timeline-dot { right: -13px; }
+        .timeline-item.highlight:nth-child(even) .timeline-dot { left: -13px; }
+
+        /* ==================== TRUST SECTION ==================== */
+        .trust-box {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(145deg, rgba(20, 8, 30, 0.8), rgba(35, 12, 45, 0.8));
+            border: 1px solid rgba(255, 117, 160, 0.2);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .trust-text {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            line-height: 2.1;
+            color: #f0e6f5;
+        }
+
+        .trust-highlight {
+            color: var(--soft-pink);
+            font-weight: 600;
+        }
+
+        /* ==================== LOVE LETTER SECTION ==================== */
+        .letter-container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 50px 45px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+        }
+
+        .letter-container::before {
+            content: '💌';
+            position: absolute;
+            top: -25px;
+            right: 40px;
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 10px rgba(255, 42, 122, 0.5));
+        }
+
+        .letter-body {
+            font-family: var(--font-handwriting);
+            font-size: 1.65rem;
+            line-height: 1.8;
+            color: #ffdeeb;
+            letter-spacing: 0.5px;
+        }
+
+        .letter-signature {
+            margin-top: 30px;
+            text-align: right;
+            font-family: var(--font-script);
+            font-size: 2.8rem;
+            color: var(--soft-pink);
+        }
+
+        /* ==================== FIRST MEETING SECTION ==================== */
+        #first-meeting {
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(138, 43, 226, 0.15) 0%, transparent 70%);
+        }
+
+        .date-display-large {
+            font-family: var(--font-title);
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 6px;
+            background: linear-gradient(135deg, #fff, var(--soft-pink), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 117, 160, 0.4);
+        }
+
+        .meeting-subtitle {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            color: var(--soft-pink);
+            margin-bottom: 25px;
+            font-style: italic;
+        }
+
+        .meeting-quote {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* ==================== INTERACTIVE LOVE BUTTON ==================== */
+        #interactive-love {
+            text-align: center;
+        }
+
+        .love-response-card {
+            max-width: 600px;
+            margin: 35px auto 0;
+            padding: 30px;
+            display: none;
+            animation: fadeInScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes fadeInScale {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .love-response-text {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            color: #fff;
+            line-height: 1.9;
+        }
+
+        .love-response-highlight {
+            font-family: var(--font-title);
+            font-size: 2rem;
+            color: var(--primary-pink);
+            margin-top: 15px;
+            display: block;
+            text-shadow: 0 0 15px rgba(255, 42, 122, 0.6);
+        }
+
+        /* ==================== SECRET MESSAGE SECTION ==================== */
+        #secret-message {
+            text-align: center;
+        }
+
+        .envelope-wrapper {
+            margin: 30px auto 0;
+            max-width: 600px;
+            cursor: pointer;
+        }
+
+        .envelope-btn {
+            background: linear-gradient(135deg, rgba(255, 42, 122, 0.2), rgba(138, 43, 226, 0.2));
+            border: 1px dashed var(--soft-pink);
+            padding: 20px 40px;
+            border-radius: 16px;
+            font-size: 1.2rem;
+            color: var(--text-light);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .envelope-btn:hover {
+            background: rgba(255, 42, 122, 0.3);
+            border-style: solid;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 42, 122, 0.3);
+        }
+
+        .secret-content-card {
+            max-width: 650px;
+            margin: 30px auto 0;
+            padding: 40px;
+            display: none;
+            text-align: left;
+            position: relative;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, rgba(25, 10, 35, 0.9), rgba(15, 5, 20, 0.95));
+        }
+
+        .secret-content-text {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: #f5e6f0;
+            line-height: 2;
+        }
+
+        /* ==================== FINAL SECTION ==================== */
+        #final-section {
+            text-align: center;
+            padding: 120px 0;
+            background: radial-gradient(circle at bottom, rgba(255, 42, 122, 0.15) 0%, transparent 80%);
+        }
+
+        .final-line-1 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .final-line-2 {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            color: var(--soft-pink);
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+
+        .final-big-declaration {
+            font-size: 3.5rem;
+            font-family: var(--font-title);
+            font-weight: 700;
+            color: var(--primary-pink);
+            text-shadow: 0 0 30px rgba(255, 42, 122, 0.8);
+            margin-bottom: 25px;
+        }
+
+        .final-date {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            letter-spacing: 3px;
+            color: var(--gold);
+            margin-bottom: 10px;
+        }
+
+        .final-date-caption {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            margin-bottom: 60px;
+        }
+
+        .footer-credit {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.5);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 30px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* ==================== MOBILE RESPONSIVE DESIGN ==================== */
+        @media (max-width: 850px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle-1 {
+                font-size: 1.15rem;
+            }
+
+            .hero-poem {
+                font-size: 1rem;
+                padding: 20px 15px;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .photo-wrapper {
+                height: 350px;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 50px;
+                padding-right: 10px;
+                text-align: left !important;
+            }
+
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-dot,
+            .timeline-item:nth-child(even) .timeline-dot {
+                left: 10px;
+                right: auto;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-title {
+                justify-content: flex-start;
+            }
+
+            .date-display-large {
+                font-size: 3rem;
+            }
+
+            .final-big-declaration {
+                font-size: 2.4rem;
+            }
+
+            .trust-box, .letter-container, .secret-content-card {
+                padding: 30px 20px;
+            }
+
+            .letter-body {
+                font-size: 1.35rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Particles -->
+    <div id="particles-container"></div>
+
+    <!-- HERO SECTION -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">For My Lembi ❤️</h1>
+            <p class="hero-subtitle-1">
+                “Some love stories begin with a meeting...<br>
+                Ours began with a random message.”
+            </p>
+            
+            <div class="hero-poem">
+                Two strangers.<br>
+                One random message.<br>
+                Endless conversations.<br>
+                A beautiful connection.<br>
+                And finally... our first meeting.
+            </div>
+
+            <div class="hero-date-badge">
+                12 • 08 • 2026 ❤️
+            </div>
+
+            <div>
+                <a href="#gallery" class="btn-romantic">
+                    <span>Enter Our Story ❤️</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LEMBI GALLERY SECTION -->
+    <section id="gallery">
+        <div class="container">
+            <div class="title-wrapper reveal">
+                <h2 class="section-title">My Lembi ❤️</h2>
+                <p class="title-subtitle">Every frame holds a piece of my heart</p>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Photo 1 -->
+                <div class="glass-card photo-card reveal" onclick="openLightbox(0)">
+                    <div class="photo-wrapper">
+                        <img src="WhatsApp Image 2026-08-28 at 10.23.14 PM (1).jpeg" alt="Lembi Photo 1" loading="lazy">
+                        <div class="photo-overlay-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="photo-card-caption">
+                        “The girl who became so special to me ❤️”
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="glass-card photo-card reveal" onclick="openLightbox(1)">
+                    <div class="photo-wrapper">
+                        <img src="WhatsApp Image 2026-08-28 at 10.23.14 PM.jpeg" alt="Lembi Photo 2" loading="lazy">
+                        <div class="photo-overlay-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="photo-card-caption">
+                        “Your smile has a place in my heart 🌹”
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="glass-card photo-card reveal" onclick="openLightbox(2)">
+                    <div class="photo-wrapper">
+                        <img src="WhatsApp Image 2026-08-28 at 10.23.15 PM (1).jpeg" alt="Lembi Photo 3" loading="lazy">
+                        <div class="photo-overlay-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="photo-card-caption">
+                        “Every picture of you is another memory I want to keep ✨”
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="glass-card photo-card reveal" onclick="openLightbox(3)">
+                    <div class="photo-wrapper">
+                        <img src="WhatsApp Image 2026-08-28 at 10.23.15 PM.jpeg" alt="Lembi Photo 4" loading="lazy">
+                        <div class="photo-overlay-icon">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                    </div>
+                    <div class="photo-card-caption">
+                        “My favorite person ❤️”
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FULLSCREEN LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-btn lightbox-close" onclick="closeLightbox()"><i class="fa-solid fa-xmark"></i></button>
+        <button class="lightbox-btn lightbox-prev" onclick="changeLightboxImg(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="lightbox-btn lightbox-next" onclick="changeLightboxImg(1)"><i class="fa-solid fa-chevron-right"></i></button>
+        
+        <div class="lightbox-content">
+            <div class="lightbox-img-container">
+                <img id="lightbox-img" src="" alt="Enlarged Lembi Photo">
+            </div>
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+
+    <!-- MUSIC SECTION -->
+    <section id="music">
+        <div class="container">
+            <div class="title-wrapper reveal">
+                <h2 class="section-title">A Song For Us 🎵❤️</h2>
+                <p class="title-subtitle">This song is for you, Lembi.</p>
+            </div>
+
+            <div class="glass-card music-card-container reveal">
+                <div class="vinyl-container">
+                    <div class="vinyl-disc" id="vinyl-disc">
+                        <div class="vinyl-center">
+                            <i class="fa-solid fa-music"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="music-waves" id="music-waves">
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                    <div class="wave-bar"></div>
+                </div>
+
+                <p id="music-status-text" style="margin-bottom: 25px; color: var(--text-muted); font-size: 1.1rem;">
+                    Listen to the song that reminds me of you ❤️
+                </p>
+
+                <button class="btn-romantic" id="play-song-btn" onclick="toggleMusic()">
+                    <i class="fa-solid fa-play" id="play-icon"></i>
+                    <span id="btn-text">Play Our Song 🎵</span>
+                </button>
+
+                <!-- Relative path pointing to your music subfolder -->
+                <audio id="local-audio" src="music.mp3" preload="metadata"></audio>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE SECTION -->
+    <section id="timeline-section">
+        <div class="container">
+            <div class="title-wrapper reveal">
+                <h2 class="section-title">Our Story Timeline 💕</h2>
+                <p class="title-subtitle">How a tiny spark became our whole universe</p>
+            </div>
+
+            <div class="timeline">
+                <!-- Step 1 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <div class="timeline-title">
+                            <i class="fa-regular fa-comment-dots"></i> A Random Message
+                        </div>
+                        <p class="timeline-text">
+                            We didn't know each other. One random message started everything.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <div class="timeline-title">
+                            <i class="fa-solid fa-comments"></i> Endless Conversations
+                        </div>
+                        <p class="timeline-text">
+                            Little by little, our conversations became something I started waiting for every day.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <div class="timeline-title">
+                            <i class="fa-solid fa-heart"></i> Feelings
+                        </div>
+                        <p class="timeline-text">
+                            Somewhere between all those conversations, you became someone very special to me.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <div class="timeline-title">
+                            <i class="fa-solid fa-user-shield"></i> Trust
+                        </div>
+                        <p class="timeline-text">
+                            I learned to trust you, believe in you, and feel safe sharing my heart with you.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 5 - Highlight -->
+                <div class="timeline-item highlight reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-card timeline-content">
+                        <div class="timeline-title">
+                            <i class="fa-solid fa-rose"></i> 12 August 2026
+                        </div>
+                        <p class="timeline-text" style="color: #fff; font-weight: 500;">
+                            The day our story went from messages to a real-life memory.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section id="trust">
+        <div class="container">
+            <div class="glass-card trust-box reveal">
+                <h2 class="section-title" style="margin-bottom: 2rem;">Lembi, I Trust You ❤️</h2>
+                <div class="trust-text">
+                    <p>My love for you isn't only about saying <em>“I love you.”</em><br>
+                    It's about <span class="trust-highlight">trusting you</span>.</p>
+                    <br>
+                    <p>I trust you with my feelings.<br>
+                    I trust you with my thoughts.<br>
+                    I trust you with the little things I don't tell everyone.<br>
+                    You became someone I can be myself with.</p>
+                    <br>
+                    <p>I don't want something perfect.<br>
+                    I want something <span class="trust-highlight">real</span>.<br>
+                    Something built on honesty, understanding, patience, respect and trust.</p>
+                    <br>
+                    <p>Even though our story started with a random message, you're not a random person in my life anymore.<br>
+                    You're someone I deeply care about.</p>
+                    <br>
+                    <p class="trust-highlight" style="font-size: 1.4rem;">
+                        I believe in you. I respect you. I trust you. And I love you.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOVE LETTER SECTION -->
+    <section id="love-letter">
+        <div class="container">
+            <div class="title-wrapper reveal">
+                <h2 class="section-title">A Letter For You, Lembi 💌</h2>
+            </div>
+
+            <div class="letter-container reveal">
+                <div class="letter-body">
+                    Dear Lembi,<br><br>
+                    Sometimes I still think about how strange and beautiful our story is.<br>
+                    We didn't meet first.<br>
+                    We didn't know each other.<br>
+                    We were just two people who happened to start messaging each other.<br><br>
+                    
+                    But somehow, those random messages became conversations.<br>
+                    Those conversations became memories.<br>
+                    Those memories became feelings.<br>
+                    And those feelings became love.<br><br>
+                    
+                    Then came <strong>12 August 2026</strong> — the day I finally met you.<br><br>
+                    
+                    I want you to know something very important.<br>
+                    I don't love you only because you make me happy.<br>
+                    I love you because I trust you.<br>
+                    I respect you.<br>
+                    I care about you.<br>
+                    And I believe in you.<br><br>
+                    
+                    Thank you for entering my life in the most unexpected way.<br>
+                    From a random message to something I never want to lose...<br>
+                    You became my Lembi. ❤️<br><br>
+                    
+                    I love you so much.
+                </div>
+                <div class="letter-signature">
+                    Forever Yours ❤️
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FIRST MEETING SECTION -->
+    <section id="first-meeting">
+        <div class="container">
+            <div class="reveal">
+                <div class="date-display-large">12 • 08 • 2026</div>
+                <div class="meeting-subtitle">The day our story went from messages to memories.</div>
+                <p class="meeting-quote">
+                    “Before this day, you were someone I knew through a screen.<br>
+                    After this day, you became a real memory in my heart.”
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE LOVE BUTTON -->
+    <section id="interactive-love">
+        <div class="container">
+            <div class="reveal">
+                <button class="btn-romantic" id="love-btn" onclick="triggerLoveExplosion()" style="font-size: 1.25rem; padding: 20px 45px;">
+                    Do You Know How Much I Love You? ❤️
+                </button>
+
+                <div class="glass-card love-response-card" id="love-response">
+                    <div class="love-response-text">
+                        More than words can explain.<br>
+                        More than numbers can measure.<br>
+                        More than this little website could ever show.
+                        <span class="love-response-highlight">I LOVE YOU, LEMBI. ❤️</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECRET MESSAGE SECTION -->
+    <section id="secret-message">
+        <div class="container">
+            <div class="reveal">
+                <div class="envelope-wrapper">
+                    <button class="envelope-btn" id="secret-btn" onclick="toggleSecretMessage()">
+                        <i class="fa-solid fa-envelope-open-text" id="envelope-icon"></i>
+                        <span id="secret-btn-text">Open My Secret Message 💌</span>
+                    </button>
+                </div>
+
+                <div class="glass-card secret-content-card" id="secret-card">
+                    <div class="secret-content-text">
+                        <strong>Lembi,</strong><br><br>
+                        No matter how our story started, I'm grateful that it happened.<br>
+                        You are no longer just the girl I randomly started talking to.<br>
+                        You became someone I deeply care about, trust, respect and love.<br><br>
+                        And if I could go back to that first random message...<br>
+                        <strong>I would still send it.</strong><br><br>
+                        Because it brought me to you. ❤️
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL SECTION -->
+    <section id="final-section">
+        <div class="container">
+            <div class="reveal">
+                <p class="final-line-1">Our story started with a random message...</p>
+                <p class="final-line-2">...but I hope it never ends. ❤️</p>
+                
+                <h1 class="final-big-declaration">I LOVE YOU, LEMBI ❤️</h1>
+                
+                <div class="final-date">12 AUGUST 2026</div>
+                <p class="final-date-caption">
+                    The day I finally met the girl who had already found a place in my heart.
+                </p>
+
+                <div class="footer-credit">
+                    Made with love, only for Lembi ❤️
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        /* Particles & Hearts */
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 25;
+            const symbols = ['❤️', '✨', '🌹', '💖', '💕'];
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'floating-heart';
+                particle.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = (Math.random() * 8 + 8) + 's';
+                particle.style.animationDelay = (Math.random() * 5) + 's';
+                particle.style.fontSize = (Math.random() * 12 + 12) + 'px';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        /* Scroll Reveal Animations */
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+            
+            reveals.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 120;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        revealOnScroll();
+
+        /* Lightbox Logic */
+        const galleryData = [
+            { src: 'WhatsApp Image 2026-08-28 at 10.23.14 PM (1).jpeg', caption: '“The girl who became so special to me ❤️”' },
+            { src: 'WhatsApp Image 2026-08-28 at 10.23.14 PM.jpeg', caption: '“Your smile has a place in my heart 🌹”' },
+            { src: 'WhatsApp Image 2026-08-28 at 10.23.15 PM (1).jpeg', caption: '“Every picture of you is another memory I want to keep ✨”' },
+            { src: 'WhatsApp Image 2026-08-28 at 10.23.15 PM.jpeg', caption: '“My favorite person ❤️”' }
+        ];
+
+        let currentLightboxIdx = 0;
+
+        function openLightbox(index) {
+            currentLightboxIdx = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            img.src = galleryData[index].src;
+            caption.innerText = galleryData[index].caption;
+
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function changeLightboxImg(step) {
+            currentLightboxIdx = (currentLightboxIdx + step + galleryData.length) % galleryData.length;
+            const img = document.getElementById('lightbox-img');
+            const caption = document.getElementById('lightbox-caption');
+
+            img.style.opacity = '0.3';
+            setTimeout(() => {
+                img.src = galleryData[currentLightboxIdx].src;
+                caption.innerText = galleryData[currentLightboxIdx].caption;
+                img.style.opacity = '1';
+            }, 150);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        /* Local Audio Player Toggle */
+     async function toggleMusic() {
+    const audio = document.getElementById("local-audio");
+    const vinyl = document.getElementById("vinyl-disc");
+    const waves = document.getElementById("music-waves");
+    const btnText = document.getElementById("btn-text");
+    const playIcon = document.getElementById("play-icon");
+    const statusText = document.getElementById("music-status-text");
+
+    try {
+        if (audio.paused) {
+            await audio.play();
+
+            vinyl.classList.add("playing");
+            waves.classList.add("playing");
+            playIcon.className = "fa-solid fa-pause";
+            btnText.innerText = "Pause Song 🎵";
+            statusText.innerText = "Playing for Lembi ❤️";
+        } else {
+            audio.pause();
+
+            vinyl.classList.remove("playing");
+            waves.classList.remove("playing");
+            playIcon.className = "fa-solid fa-play";
+            btnText.innerText = "Play Our Song 🎵";
+            statusText.innerText = "Listen to the song that reminds me of you ❤️";
+        }
+    } catch (error) {
+        console.error(error);
+        statusText.innerText = "Unable to load the song.";
+        console.error("Audio source:", audio.currentSrc);
+    }
+}
+        /* Interactive Love Explosion Button */
+        function triggerLoveExplosion() {
+            const responseCard = document.getElementById('love-response');
+            responseCard.style.display = 'block';
+            
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 120,
+                    spread: 80,
+                    origin: { y: 0.65 },
+                    colors: ['#ff2a7a', '#ff75a0', '#ffffff', '#8a2be2', '#f39c12']
+                });
+            }
+
+            responseCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /* Secret Message Toggle */
+        let isSecretOpen = false;
+
+        function toggleSecretMessage() {
+            const secretCard = document.getElementById('secret-card');
+            const btnText = document.getElementById('secret-btn-text');
+            const icon = document.getElementById('envelope-icon');
+
+            if (!isSecretOpen) {
+                secretCard.style.display = 'block';
+                btnText.innerText = 'Hide Secret Message 💌';
+                icon.className = 'fa-solid fa-envelope-open';
+                secretCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                isSecretOpen = true;
+            } else {
+                secretCard.style.display = 'none';
+                btnText.innerText = 'Open My Secret Message 💌';
+                icon.className = 'fa-solid fa-envelope-open-text';
+                isSecretOpen = false;
+            }
+        }
+    </script>
+</body>
+</html>
